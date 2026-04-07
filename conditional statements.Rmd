@@ -1,0 +1,29 @@
+---
+title: "Conditional statement"
+author: "Charleskingori"
+date: "2026-03-23"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_knit$set(root.dir="C:/Users/Gitonga/OneDrive/Desktop/dml")
+```
+
+## R Markdown
+
+##LOAD THE LIBRARIES
+```{r}
+library(dplyr)
+library(tidyverse)
+```
+
+##read the dataset
+```{r}
+df<-read.csv("Students_Performance.csv")
+```
+
+##view the dataset
+```{r}
+head(df,5)
+```

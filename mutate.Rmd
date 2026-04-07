@@ -1,0 +1,116 @@
+---
+title: "Mutate"
+author: "Charleskingori"
+date: "2026-03-22"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_knit$set(root.dir="C:/Users/Gitonga/OneDrive/Desktop/dml")
+```
+
+## R Markdown
+
+##LOAD THE LIBRARIES
+```{r}
+library(dplyr)
+library(tidyverse)
+```
+
+##read the dataset
+```{r}
+df<-read.csv("Students_Performance.csv")
+```
+
+##view the dataset
+```{r}
+head(df,5)
+```
+
+##colnames
+```{r}
+colnames(df)
+```
+
+##Q1.Calculate each students score by suming their mathscore , readingscore, writingscore
+```{r}
+df<-df%>%
+  mutate(total_score=(math.score+reading.score+writing.score))
+head(df,6)
+```
+
+
+##Q2.Compute each student average score across all three subjects
+```{r}
+df<-df%>%
+  mutate(average_score=total_score/3)
+head(df,9)
+```
+
+
+##Q3.Compute each student average score across all three subjects
+```{r}
+df<-df%>%
+  mutate(average_score=total_score/3)%>%
+select(math.score,reading.score,writing.score,total_score,average_score)
+head(df,9)
+```
+##Q4.Compute each student average score across all three subjects
+```{r}
+df<-df%>%
+  mutate(average_score=round((total_score/3)),0)
+  #select(math.score,reading.score,writing.score,average_score)
+ head(df,5)
+```
+
+##Q5.find the difference between each student mathscore and readingscore
+```{r}
+df<-df%>%
+  mutate(math_reading_diff=(math.score-reading.score))
+head(df,5)
+```
+
+##Q6.Other column showing each student writing score as a percentage of their total score
+```{r}
+df<-df%>%
+  mutate(percentage_score=round(((writing.score/total_score)*100)),2)
+head(df,5)
+```
+
+##Q7.Compute for each student their standard deviation of their math score from the overal maen score
+```{r}
+df<-df%>%
+  mutate(
+    mean_math_score=mean(math.score),
+    math_score_deviation=(mean_math_score-math.score),
+    math_score_deviation_squared=(mean_math_score-math.score)^2
+    
+    )%>%
+ select(mean_math_score,math_score_deviation,math.score,math_score_deviation_squared)
+head(df,5)
+```
+
+##Q8.within each race/ethnicity group , add column showing how far each students average score deviates from their group mean score
+```{r}
+df<-df%>%
+  mutate(
+    average_score_by_race_ethnicity =(average_score),
+    mean_group_score=mean(average_score_by_race_ethnicity),
+    mean_group_score_deviation=(average_score_by_race_ethnicity-mean_group_score)                     ),
+    )
+select(average_score_by_race_ethnicity,mean_group_score,mean_group_score_deviation)
+head(df,5)
+```
+
+
+
+
+
+
+
+
+
+
+
+

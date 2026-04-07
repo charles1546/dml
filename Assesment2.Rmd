@@ -1,0 +1,95 @@
+---
+title: "Assesment2"
+author: "Charleskingori"
+date: "2026-03-20"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_knit$set(root.dir = "C:/Users/Gitonga/OneDrive/Desktop/dml")
+```
+
+## R Markdown
+
+##LOAD LIBRARIES 
+```{r}
+library(dplyr)
+library(tidyverse)
+```
+
+## read dataset
+```{r}
+df<-read.csv("Students_Performance.csv")
+```
+
+## COLNAMES
+```{r}
+colnames(df)
+```
+
+##Q16. average math score for students with free/reduced lunch who did NOT complete the test preparation course
+```{r}
+ average_math_score_for_students_with_free_reduced_lunch_who_did_not_complete_the_test_preparation_course<-df%>%
+  filter(lunch=="free/reduced"&test.preparation.course=="none" )%>%
+ # summarise(mean_score=mean(math_score))%>%
+  count()
+  average_math_score_for_students_with_free_reduced_lunch_who_did_not_complete_the_test_preparation_course
+```
+
+##Q17. female students from group B or group D scored above 70 in reading
+```{r}
+ female_students_from_groupB_or_groupD_scored_above_70_in_reading<-df%>%
+  filter(reading.score>70 & gender=="female" & race.ethnicity=="group D / group B")%>%
+  count()
+ female_students_from_groupB_or_groupD_scored_above_70_in_reading
+```
+ 
+##Q18. Among students whose parents attended some college , what is the maximum writing score and the minimum reading score
+```{r}
+ students_maximum_writing_score_and_the_minimum_reading_score_whose_parents_attended_some_college<-df%>%
+  filter(parental.level.of.education=="some college")%>%
+  summarise(maximum_score=max(reading.score),minimum_score=min(reading.score))
+students_maximum_writing_score_and_the_minimum_reading_score_whose_parents_attended_some_college
+```
+
+##Q19. How many students scored below 40 in ALL three subjects (math, reading, and writing)
+```{r}
+students_scored_below_40_in_all_three_subjects<-df%>%
+  filter(reading.score<40 & writing.score<40 & math.score<40)%>%
+  count()
+students_scored_below_40_in_all_three_subjects
+```
+  
+##Q20. Among male students having standard lunch and  parent who having bachelor's degree, what is the average reading score, the highest writing score, and the total count of such students?
+```{r}
+ male_students_having_standard_lunch_and_parent_who_having_bachelors_degree_and_their_average_reading_score_the_highest_writing_score<-df%>%
+  filter(lunch=="standard" & parental.level.of.education=="bachelor's degree")%>%
+  summarise(mean_score=mean(reading.score),maximum_score=max(writing.score))%>%
+  count()
+male_students_having_standard_lunch_and_parent_who_having_bachelors_degree_and_their_average_reading_score_the_highest_writing_score
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

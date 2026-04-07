@@ -1,0 +1,281 @@
+---
+title: "Students_performance(csv)"
+author: "Charleskingori"
+date: "2026-03-14"
+output:
+  pdf_document: default
+  word_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_knit$set(root.dir ="C:/Users/Gitonga/OneDrive/Desktop/dml" )
+```
+
+
+##R Markdown
+
+
+##GET/PRINT WORKING DIRECTORY
+```{r}
+getwd()
+```
+#LOAD THE NECESSARY LIBRARIES
+```{r}
+library(readxl)
+library(dplyr)
+library(lubridate)
+library(tidyverse)
+```
+#LOADING THE DATASET
+```{r}
+df<-read.csv("Students_Performance.csv")
+```
+#VIEW THE DATA SET
+```{r}
+View(df)
+```
+#PRINT THE DATA SET
+```{r}
+print(df)
+```
+
+# COUNTING row IN A DATASET
+```{r}
+  nrow(df)
+```
+
+# COUNTING COLUMNS IN A DATASET
+```{r}
+  ncol(df)
+```
+#RENAME THE COLUMNS IN THE DATASET
+```{r}
+df<-df%>%
+rename("race_ethnicity"="race.ethnicity",
+       "parental_level_of_education"= "parental.level.of.education",
+       "test_preparation_course"="test.preparation.course",
+       "math_score"="math.score",
+       "reading_score"="reading.score",
+       "writing_score"="writing.score"
+       )
+```
+
+
+#display COLUMNS IN A DATASET
+```{r}
+
+  colnames(df)
+```
+
+
+#FILTER
+```{r}
+female_gender<-df%>%
+   filter(gender=="female")
+View(female_gender)
+
+```
+
+
+
+#FILTER
+```{r}
+females_gender_count<-df%>%
+   filter(gender=="male"& race_ethnicity=="group B")
+ #count()
+ print(females_gender_count)
+
+```
+#GET THE AVERAGE MATHSCORE AMONG THE FEMALES
+
+```{r}
+math_mean_score<-df%>%
+  group_by(gender)%>%
+summarize(meanscore=mean(math_score))
+math_mean_score
+
+```
+
+##FILTER THE FEMALE
+```{r}
+female_gender<-df%>%
+filter(gender=="female")
+view(female_gender)
+```
+
+
+##COUNT THE FEMALE
+```{r}
+females_gender_count<-df%>%
+  filter(gender=="female")
+#count()
+View(females_gender_count)
+```
+
+
+##FILTER THE STUDENTS WHOSE MATH SCORE IS GREATER THAN 80
+```{r}
+math_score<-df%>%
+  filter(math_score>80)
+View(math_score)
+``` 
+
+##COUNT STUDENT WHOSE MATH SCORE>80
+```{r}
+math_score_count<-df%>%
+  filter(math_score>80)
+ #count()
+View(math_score_count)
+```
+
+##FILTER THE STUDENTS WHO COMPLETED TEST PREPARATION COURSE
+```{r}
+test_preparation_course<-df%>%
+  filter(test_preparation_course=="completed")
+View(test_preparation_course)
+```
+
+##COUNT THE STUDENTS WHO COMPLETED TEST PREPARATION COURSE
+```{r}
+test_preparation_course_count<-df%>%
+  filter(test_preparation_course=="completed")
+#count()
+View(test_preparation_course_count)
+```
+
+##FILTER STUDENTS WHO HAVE STANDARD LUNCH
+```{r}
+lunch<-df%>%
+  filter(lunch=="standard")
+View(lunch)
+```
+
+
+##COUNT NUMBER OF STUDENTS IN EACH IN LUNCH BY GENDER GROUP
+```{r}
+lunch_by_gender_count<-df%>%
+  filter(lunch=="standard")%>%
+   group_by(gender)%>%
+  summarize(count=n())  
+View(lunch_by_gender_count)
+```
+
+
+
+##FILTER STUDENTS WHOSE READING SCORE IS ABOVE 90
+```{r}
+reading_score<-df%>%
+  filter(reading_score>90)
+View(reading_score)
+```
+
+
+##COUNT HOW MANY STUDENT BELONG TO THE RACE/ETHNICITY GROUP
+```{r}
+student_reading_score_count<-df%>%
+  filter(reading_score>90)%>%
+  group_by(race_ethnicity)%>%
+  summarize(count=n())
+  View(student_reading_score_count)
+```  
+
+
+##FILTER STUDENTS WHOSE WRITING SCORE<50
+```{r}
+writing_score<-df%>%
+  filter(writing_score<50)
+  View(writing_score)
+```
+
+##COUNT STUDENTS WHOSE WRITING SCORE <50
+```{r}
+writing_score_count<-df%>%
+  filter(writing_score<50)
+  #count
+View(writing_score_count)
+```
+
+##FILTER STUDENTS WHOSE PARENTAL LEVEL OF EDUCATION IS BACHELORS DEGREE
+```{r}
+parental_level_of_education<-df%>%
+  filter(parental_level_of_education=="bachelor's degree")
+View(parental_level_of_education)
+```
+
+##COUNT STUDENT BELONGING TO TEST PREPARATION COURSE STRATEGY
+```{r}
+parental_level_of_education<-df%>%
+  filter(parental_level_of_education=="bachelor's degree")%>%
+  group_by(test_preparation_course)%>%
+    summarize(count=n())
+View(parental_level_of_education)
+```
+
+##FILTER STUDENTS WHO SCORED ABOVE 70 IN MATH
+```{r}
+math_score<-df%>%
+filter(math_score>70)
+View(math_score)
+```
+
+##COUNT NUMBER OF STUDENTS BY LUNCH TYPE
+```{r}
+student_lunch_type_count<-df%>%
+  filter(math_score>70)%>%
+  group_by(lunch)%>%
+  summarize(count=n())
+  View(student_lunch_type_count)
+```
+
+
+##FILTER MALE STUDENT WHOSE READING SCORE<60
+```{r}
+male_reading_score<-df%>%
+  filter(reading_score<60 & gender=="male")
+  View(male_reading_score)
+```  
+
+##COUNT MALE STUDENT WHOSE READING SCORE<60
+```{r}
+male_reading_score_count<-df%>%
+  filter(reading_score<60 & gender=="male")%>%
+  group_by(gender)%>%
+  summarize(count=n())
+  View(male_reading_score_count)
+```  
+
+
+##FILTER STUDENTS WHO DID NOT COMPLETE TEST PREPARATION COURSE
+```{r}
+test_preparation_course<-df%>%
+  filter(test_preparation_course=="none")
+View(test_preparation_course)
+```
+
+##COUNT EACH PARENTAL LEVEL OF EDUCATION GROUP
+```{r}
+parental_level_of_education_count<-df%>%
+  filter(test_preparation_course=="none")
+  #count()
+  View(parental_level_of_education_count)
+```
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

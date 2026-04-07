@@ -1,0 +1,134 @@
+---
+title: "SUMMARY"
+author: "Charleskingori"
+date: "2026-03-20"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_knit$set(root.dir ="C:/Users/Gitonga/OneDrive/Desktop/dml")
+```
+
+
+## R Markdown
+
+##load library
+```{r}
+library(dplyr)
+library(tidyverse)
+```
+
+#LOADING THE DATASET
+```{r}
+df<-read.csv("Students_Performance.csv")
+```
+
+##colnames
+```{r}
+colnames(df)
+```
+
+## QUESTION 1.WHAT IS THE AVERARGE MATH ScORE OF FEMALE STUDENTS
+```{r}
+AVERARGE_MATH_SCORE_OF_FEMALE_STUDENTS<-df%>%
+  filter(gender=="female")%>%
+  summarise(mean_score=mean(math_score))
+AVERARGE_MATH_SCORE_OF_FEMALE_STUDENTS
+```
+## QUESTION2.WHAT IS THE HIGHEST READING SCORE AMONG STUDENTS WHO HAVE STANDARD LUNCH
+```{r}
+highest_readin_score_among_students_who_have_standard_lunch<-df%>%
+  filter(lunch=="standard")%>%
+  summarise(maximum_reading_score=max(reading_score))
+highest_readin_score_among_students_who_have_standard_lunch
+```
+
+## QUESTION3.WHAT IS THE LOWEST WRITING SCORE AMONG STUDENTS WHO DID NOT COMPLETE TEST PREPARATION COURSE 
+```{r}
+lowest_writing_score_among_student_who_did_not_finish_test_preparation_course<-df%>%
+  filter(test_preparation_course=="none")%>%
+  summarise(minimum_writing_score=min(writing_score))
+lowest_writing_score_among_student_who_did_not_finish_test_preparation_course
+```
+##QUESTION 4.WHAT IS THE AVERAGE READING SCORE FOR STUDENTS WHOSE PARENTS HAVE MASTERS
+```{r}
+AVERARGE_READING_SCORE_OF_FEMALE_STUDENTS<-df%>%
+  filter(parental_level_of_education=="master's degree")%>%
+  summarise(mean_reading_score=mean(reading_score))
+  AVERARGE_READING_SCORE_OF_FEMALE_STUDENTS
+```
+
+
+##QUESTION 5.WHAT IS THE MAXIMUM AND MINIMUM MATH SCORE FOR STUDENTS WHO RECIEVE A FREE/REDUCED LUNCH.
+```{r}
+maximum_and_minimum_math_score_for_students_having_free_reduced_lunch<-df%>%
+  filter(lunch=="free/reduced")%>%
+  summarise(maximum_math_score=max(math_score),minimum_math_score=min(math_score))
+ maximum_and_minimum_math_score_for_students_having_free_reduced_lunch 
+ 
+```
+
+
+##AMONG THE STUDENTS WITH STANDARD LUNCH AND COMPLETED TEST PREPARATION COURSE WHAT IS THE AVERAGE SCORE ACROSS ALL THE THREE SUBJECT
+```{r}
+AMONG_THE_STUDENTS_WITH_STANDARD_LUNCH_AND_COMPLETED_TEST_PREPARATION_COURSE_WHAT_IS_THE_AVERAGE_SCORE_ACROSS_ALL_THE_THREE_SUBJECT<-df%>%
+  filter(lunch=="standard" & test_preparation_course=="completed")%>%
+  summarise(mean_math_score=mean(math_score), mean_writing_score=mean(writing_score) , mean_reading_score=mean(reading_score))
+
+AMONG_THE_STUDENTS_WITH_STANDARD_LUNCH_AND_COMPLETED_TEST_PREPARATION_COURSE_WHAT_IS_THE_AVERAGE_SCORE_ACROSS_ALL_THE_THREE_SUBJECT  
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+WHAT IS THE LOWEST WRITING SCORE AMONG STUDENTS WHO DID NOT COMPLETE TEST PREPARATION COURSE 
